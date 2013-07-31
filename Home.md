@@ -1,0 +1,1 @@
+Welcome to the wordpress-popular-posts wiki!
