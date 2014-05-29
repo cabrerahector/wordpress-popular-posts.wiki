@@ -4,7 +4,7 @@ _Wordpress Popular Posts_ takes advantage of this feature to let you modify the 
 
 At the moment, WPP offers the following filter hooks:
 
-## wpp_custom_html
+### wpp_custom_html
 
 With *wpp_custom_html* you get full control of the HTML output. This filter receives two parameters:
 
@@ -41,7 +41,7 @@ function my_custom_popular_posts_html_list( $mostpopular, $instance ){
 add_filter( 'wpp_custom_html', 'my_custom_popular_posts_html_list', 10, 2 );
 ```
 
-## wpp_post
+### wpp_post
 
 Unlike *wpp_custom_html*, this filter only changes the output of each single post (instead of the entire list). It receives three parameters:
 
