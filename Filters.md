@@ -15,7 +15,36 @@ Here's an example:
 
 ```php
 /*
+ * Gets the excerpt using the post ID outside the loop.
+ *
+ * @author		Withers David
+ * @link		http://uplifted.net/programming/wordpress-get-the-excerpt-automatically-using-the-post-id-outside-of-the-loop/
+ * @param		int	$post_id
+ * @return		string
+ */
+function get_excerpt_by_id($post_id){
+	$the_post = get_post($post_id); //Gets post ID
+	$the_excerpt = $the_post->post_content; //Gets post_content to be used as a basis for the excerpt
+	$excerpt_length = 35; //Sets excerpt length by word count
+	$the_excerpt = strip_tags(strip_shortcodes($the_excerpt)); //Strips tags and images
+	$words = explode(' ', $the_excerpt, $excerpt_length + 1);
+	
+	if (count($words) > $excerpt_length) :
+		array_pop($words);
+		array_push($words, '...');
+		$the_excerpt = implode(' ', $words);
+	endif;
+	
+	$the_excerpt = '<p>' . $the_excerpt . '</p>';
+	return $the_excerpt;
+}
+
+/*
  * Display a bigger thumbnail and the excerpt for the first post only, then do the regular output
+ *
+ * @param	array	$mostpopular
+ * @param	array	$instance
+ * @return	string
  */
 function my_custom_popular_posts_html_list( $mostpopular, $instance ){
 	$counter = 0;
@@ -25,10 +54,11 @@ function my_custom_popular_posts_html_list( $mostpopular, $instance ){
 	foreach( $mostpopular as $popular ) {
 		// Different output for the first post: show different thumbnail and post excerpt (summary)
 		if ( 0 == $counter ) {
-			$custom_thumbnail = get_the_post_thumbnail( $popular->id, array(300, 200), array('alt' => esc_attr($popular->text_title), 'title' => esc_attr($popular->text_title)) );
-			$output .= "<li>{$custom_thumbnail} {$popular->title} {$popular->stats} {$popular->summary}</li>" . "\n";
+			$excerpt = get_excerpt_by_id( $popular->id );
+			$custom_thumbnail = get_the_post_thumbnail( $popular->id, array(300, 200), array('alt' => esc_attr($popular->title), 'title' => esc_attr($popular->title)) );
+			$output .= "<li>{$custom_thumbnail} <a href=\"" . get_the_permalink( $popular->id ) . "\" title=\"" . esc_attr($popular->title) . "\">{$popular->title}</a> <span class=\"wpp-stats\">{$popular->pageviews} reads</span> {$excerpt}</li>" . "\n";
 		} else { // Regular output
-			$output .= "<li>{$popular->img} {$popular->title} {$popular->stats}</li>" . "\n";
+			$output .= "<li><a href=\"" . get_the_permalink( $popular->id ) . "\" title=\"" . esc_attr($popular->title) . "\">{$popular->title}</a> <span class=\"wpp-stats\">{$popular->pageviews} reads</span></li>" . "\n";
 		}
 	
 		$counter++;
