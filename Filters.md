@@ -11,6 +11,8 @@ With *wpp_custom_html* you get full control of the HTML output. This filter rece
 - $mostpopular, an array of popular posts objects.
 - $instance, an array of options from the widget/shortcode/template tag.
 
+Keep in mind that the data you'll receive depends on what options you have enabled/disabled in the widget/shortcode/template tag.
+
 Here's an example:
 
 ```php
@@ -78,6 +80,8 @@ Unlike *wpp_custom_html*, this filter only changes the output of each single pos
 - *$content*, the original single post HTML output (just in case you only need to append extra markup to the original one).
 - *$p*, the single post object.
 - *$instance*, an array of options from the widget/shortcode/template tag.
+
+Keep in mind that the data you'll receive depends on what options you have enabled/disabled in the widget/shortcode/template tag.
 
 Here's an example:
 
